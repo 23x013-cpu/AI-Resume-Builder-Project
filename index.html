@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Resume Builder & Job Matcher</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">
+                <i class="fas fa-robot"></i> AI<span>Resume</span>Pro
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html" class="active"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="resume-builder.html"><i class="fas fa-file-alt"></i> Resume Builder</a></li>
+                <li><a href="upload-resume.html"><i class="fas fa-upload"></i> Upload Resume</a></li>
+                <li><a href="jobs.html"><i class="fas fa-briefcase"></i> Jobs</a></li>
+                <li><a href="dashboard.html"><i class="fas fa-chart-line"></i> Dashboard</a></li>
+            </ul>
+            
+            <!-- User info will be dynamically added here -->
+            <div id="userNavSection" class="user-info-nav">
+                <div id="userAvatarNav" class="user-avatar"></div>
+                <span id="userNameNav" class="user-name-nav"></span>
+                <button id="logoutBtnNav" class="logout-btn-nav">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </div>
+            
+            <!-- Login button (shown when not logged in) -->
+            <a href="login.html" id="loginButtonNav" class="btn-login">
+                <i class="fas fa-sign-in-alt"></i> Login
+            </a>
+            
+            <div class="menu-toggle">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>AI-Powered Resume Builder & <span>Job Recommendation</span> System</h1>
+                <p>Create professional resumes with AI assistance and get matched with your dream jobs based on your skills and experience. Perfect for students and professionals.</p>
+                <div class="hero-buttons">
+                    <a href="resume-builder.html" class="btn-primary">
+                        <i class="fas fa-file-alt"></i> Build Your Resume
+                    </a>
+                    <a href="upload-resume.html" class="btn-secondary">
+                        <i class="fas fa-upload"></i> Upload Existing Resume
+                    </a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="AI Resume Builder & Job Recommendation">
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="container">
+            <h2>Key Features</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <h3>AI Resume Builder</h3>
+                    <p>Create professional resumes with AI-powered suggestions and templates tailored for your industry.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <h3>Resume Parsing</h3>
+                    <p>Upload your existing resume and let AI extract skills, experience, and education automatically.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-briefcase"></i>
+                    </div>
+                    <h3>Job Matching</h3>
+                    <p>Get personalized job recommendations based on your skills, experience, and qualifications.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>Skill Gap Analysis</h3>
+                    <p>Identify missing skills and get personalized suggestions to improve your resume and career prospects.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="how-it-works">
+        <div class="container">
+            <h2>How It Works</h2>
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3>Build or Upload Resume</h3>
+                    <p>Create a new resume using our AI builder or upload your existing resume in PDF/DOC format.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3>AI Skill Extraction</h3>
+                    <p>Our NLP system automatically extracts skills, experience, and education from your resume.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3>Smart Job Matching</h3>
+                    <p>Get matched with relevant jobs using our AI algorithm based on your profile and skills.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <h3>Apply & Track</h3>
+                    <p>Apply to jobs and track all your applications from your personalized dashboard.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>AI Resume Pro</h3>
+                    <p>AI-powered resume builder and job recommendation system for final year project. Helping students and professionals build better careers.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+                        <li><a href="resume-builder.html"><i class="fas fa-file-alt"></i> Resume Builder</a></li>
+                        <li><a href="jobs.html"><i class="fas fa-briefcase"></i> Job Recommendations</a></li>
+                        <li><a href="dashboard.html"><i class="fas fa-chart-line"></i> Dashboard</a></li>
+                        <li><a href="login.html"><i class="fas fa-sign-in-alt"></i> Login/Signup</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact</h3>
+                    <div class="contact-info">
+                        <p><i class="fas fa-envelope"></i> support@airesumepro.com</p>
+                        <p><i class="fas fa-phone"></i> +1 (234) 567-8900</p>
+                        <p><i class="fas fa-map-marker-alt"></i> University Tech Park</p>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 AI Resume Builder & Job Recommendation System. Final Year Project. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - AI Resume Builder</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">
+                <i class="fas fa-robot"></i> AI<span>Resume</span>Pro
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="resume-builder.html"><i class="fas fa-file-alt"></i> Resume Builder</a></li>
+                <li><a href="upload-resume.html"><i class="fas fa-upload"></i> Upload Resume</a></li>
+                <li><a href="jobs.html"><i class="fas fa-briefcase"></i> Jobs</a></li>
+                <li><a href="dashboard.html" class="active"><i class="fas fa-chart-line"></i> Dashboard</a></li>
+            </ul>
+            
+            <!-- User info will be dynamically added here -->
+            <div id="userNavSection" class="user-info-nav">
+                <div id="userAvatarNav" class="user-avatar"></div>
+                <span id="userNameNav" class="user-name-nav"></span>
+                <button id="logoutBtnNav" class="logout-btn-nav">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </div>
+            
+            <!-- Login button (shown when not logged in) -->
+            <a href="login.html" id="loginButtonNav" class="btn-login">
+                <i class="fas fa-sign-in-alt"></i> Login
+            </a>
+            
+            <div class="menu-toggle">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Dashboard Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1 id="dashboardWelcome">Welcome Back!</h1>
+            <p id="dashboardSubtitle">Your personalized dashboard</p>
+        </div>
+    </section>
+
+    <!-- Dashboard Content -->
+    <section class="dashboard">
+        <div class="container">
+            <!-- Alerts -->
+            <div id="newUserAlert" class="dashboard-alert" style="display: none;">
+                <i class="fas fa-gift"></i>
+                <p><strong>🎉 Welcome to AI Resume Pro!</strong> Start building your first resume to unlock personalized job recommendations.</p>
+                <button class="btn-close-alert" onclick="closeAlert('newUserAlert')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div id="demoUserAlert" class="dashboard-alert" style="display: none;">
+                <i class="fas fa-info-circle"></i>
+                <p><strong>👋 Demo Account</strong> You're currently using a demo account. <a href="login.html?action=signup">Create your own account</a> to save your progress permanently.</p>
+                <button class="btn-close-alert" onclick="closeAlert('demoUserAlert')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+
+            <!-- Main Dashboard Grid -->
+            <div class="dashboard-grid" style="display: grid; grid-template-columns: 2fr 1fr; gap: 30px; margin-bottom: 50px;">
+                <!-- Left Column - Resume Status -->
+                <div>
+                    <div class="form-container">
+                        <h2 style="color: var(--dark-color); margin-bottom: 25px; font-size: 1.8rem; display: flex; align-items: center; gap: 10px;">
+                            <i class="fas fa-file-alt"></i> Your Resume
+                        </h2>
+                        <div id="resumeStatusContent">
+                            <!-- Content will be loaded dynamically -->
+                            <div class="empty-state">
+                                <i class="fas fa-file-alt"></i>
+                                <h3>No Resume Yet</h3>
+                                <p>You haven't created a resume yet. Build your first resume to get started with job recommendations.</p>
+                                <a href="resume-builder.html" class="btn-primary" style="padding: 12px 30px;">
+                                    <i class="fas fa-plus"></i> Create Resume
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column - Recent Applications & Quick Actions -->
+                <div>
+                    <!-- Recent Applications -->
+                    <div class="form-container">
+                        <h2 style="color: var(--dark-color); margin-bottom: 25px; font-size: 1.8rem; display: flex; align-items: center; gap: 10px;">
+                            <i class="fas fa-paper-plane"></i> Recent Applications
+                        </h2>
+                        <div id="applicationsContent">
+                            <!-- Applications will be loaded dynamically -->
+                            <div class="empty-state" style="padding: 30px;">
+                                <i class="fas fa-paper-plane"></i>
+                                <h3>No Applications Yet</h3>
+                                <p>You haven't applied to any jobs yet.</p>
+                                <a href="jobs.html" class="btn-primary" style="padding: 10px 20px; font-size: 0.9rem;">
+                                    <i class="fas fa-briefcase"></i> Browse Jobs
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Quick Actions -->
+                    <div class="form-container mt-4">
+                        <h2 style="color: var(--dark-color); margin-bottom: 25px; font-size: 1.8rem; display: flex; align-items: center; gap: 10px;">
+                            <i class="fas fa-bolt"></i> Quick Actions
+                        </h2>
+                        <div style="display: flex; flex-direction: column; gap: 15px;">
+                            <a href="resume-builder.html" class="btn-primary" style="text-align: center; justify-content: center; padding: 15px;">
+                                <i class="fas fa-file-alt"></i> Build Resume
+                            </a>
+                            <a href="upload-resume.html" class="btn-secondary" style="text-align: center; justify-content: center; padding: 15px;">
+                                <i class="fas fa-upload"></i> Upload Resume
+                            </a>
+                            <a href="jobs.html" class="btn-success" style="text-align: center; justify-content: center; padding: 15px;">
+                                <i class="fas fa-briefcase"></i> Find Jobs
+                            </a>
+                            <button class="btn-danger" onclick="logoutUser()" style="text-align: center; justify-content: center; padding: 15px;">
+                                <i class="fas fa-sign-out-alt"></i> Logout
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>AI Resume Pro</h3>
+                    <p>AI-powered resume builder and job recommendation system for final year project.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+                        <li><a href="resume-builder.html"><i class="fas fa-file-alt"></i> Resume Builder</a></li>
+                        <li><a href="jobs.html"><i class="fas fa-briefcase"></i> Job Recommendations</a></li>
+                        <li><a href="dashboard.html"><i class="fas fa-chart-line"></i> Dashboard</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact</h3>
+                    <div class="contact-info">
+                        <p><i class="fas fa-envelope"></i> support@airesumepro.com</p>
+                        <p><i class="fas fa-phone"></i> +1 234 567 8900</p>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 AI Resume Builder & Job Recommendation System. Final Year Project.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+    
+    <!-- Dashboard Specific JavaScript -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Check if user is logged in
+            const user_id = localStorage.getItem('user_id');
+            
+            if (!user_id) {
+                // Redirect to login if not logged in
+                window.location.href = 'login.html?message=Please login to access dashboard';
+                return;
+            }
+            
+            // Load dashboard data
+            loadDashboardData();
+        });
+        
+        function loadDashboardData() {
+            const user_id = localStorage.getItem('user_id');
+            const userName = localStorage.getItem('currentUserName') || 'User';
+            
+            // Update welcome message
+            document.getElementById('dashboardWelcome').textContent = `Welcome, ${userName}! 👋`;
+            
+            // Show demo alert if needed
+            if (localStorage.getItem('isDemoUser') === 'true') {
+                document.getElementById('demoUserAlert').style.display = 'flex';
+            }
+            
+            // Show new user alert if needed
+            if (localStorage.getItem('newUserFlag') === 'true') {
+                document.getElementById('newUserAlert').style.display = 'flex';
+                localStorage.removeItem('newUserFlag');
+            }
+            
+            // Fetch resume data from backend
+            fetch(`/api/get-user-resume/${user_id}`)
+            .then(response => response.json())
+            .then(data => {
+                if (data.success && data.has_resume) {
+                    displayResumeData(data);
+                } else {
+                    displayNoResume();
+                }
+                // Always fetch applications
+                fetchApplications(user_id);
+            })
+            .catch(error => {
+                console.error('Error loading dashboard:', error);
+                displayNoResume();
+                fetchApplications(user_id);
+            });
+        }
+        
+        function displayNoResume() {
+            const resumeContent = document.getElementById('resumeStatusContent');
+            if (resumeContent) {
+                resumeContent.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-file-alt"></i>
+                        <h3>No Resume Yet</h3>
+                        <p>You haven't created a resume yet. Build your first resume to get started with job recommendations.</p>
+                        <a href="resume-builder.html" class="btn-primary" style="padding: 12px 30px;">
+                            <i class="fas fa-plus"></i> Create Resume
+                        </a>
+                    </div>
+                `;
+            }
+        }
+        
+        function displayResumeData(data) {
+            const resumeContent = document.getElementById('resumeStatusContent');
+            const { resume_data, education, experience, projects } = data;
+            
+            // Calculate completion percentage
+            let completion = 0;
+            if (resume_data.full_name && resume_data.full_name !== 'Not provided') completion += 20;
+            if (resume_data.summary && resume_data.summary !== '') completion += 20;
+            if (resume_data.skills && resume_data.skills.length > 0) completion += 20;
+            if (education && education.length > 0) completion += 20;
+            if (experience && experience.length > 0) completion += 20;
+            
+            // Get skills as array
+            const skills = resume_data.skills || [];
+            
+            resumeContent.innerHTML = `
+                <div style="margin: 25px 0;">
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                        <span style="font-weight: 600;">Profile Completion</span>
+                        <span style="font-weight: 700; color: var(--primary-color);">${completion}%</span>
+                    </div>
+                    <div style="background-color: var(--light-gray); height: 12px; border-radius: 6px;">
+                        <div style="width: ${completion}%; height: 100%; background: var(--gradient-primary); border-radius: 6px;"></div>
+                    </div>
+                </div>
+                
+                <div style="margin-top: 30px; padding: 20px; background: linear-gradient(135deg, #f0f7ff 0%, #e6f0ff 100%); border-radius: 10px;">
+                    <h4 style="color: var(--dark-color); margin-bottom: 15px; display: flex; align-items: center; gap: 10px;">
+                        <i class="fas fa-id-card"></i> Resume Summary
+                    </h4>
+                    <p><strong>Name:</strong> ${resume_data.full_name || 'Not provided'}</p>
+                    <p><strong>Email:</strong> ${resume_data.email || 'Not provided'}</p>
+                    <p><strong>Skills:</strong> ${skills.length > 0 ? skills.join(', ') : 'Not provided'}</p>
+                    <p><strong>Education:</strong> ${education?.length || 0} entries</p>
+                    <p><strong>Experience:</strong> ${experience?.length || 0} entries</p>
+                    <p><strong>Projects:</strong> ${projects?.length || 0} entries</p>
+                </div>
+                
+                <div style="margin-top: 30px; display: flex; gap: 15px; flex-wrap: wrap;">
+                    <a href="resume-builder.html" class="btn-primary">
+                        <i class="fas fa-edit"></i> Edit Resume
+                    </a>
+                    <button class="btn-success" onclick="window.location.href='jobs.html'">
+                        <i class="fas fa-briefcase"></i> Find Jobs
+                    </button>
+                    <button class="btn-secondary" onclick="getJobRecommendations()">
+                        <i class="fas fa-robot"></i> AI Job Match
+                    </button>
+                </div>
+            `;
+        }
+        
+        function fetchApplications(user_id) {
+            // First try to get from localStorage
+            let applications = JSON.parse(localStorage.getItem(`applications_${user_id}`) || '[]');
+            
+            // Also try to get from database
+            fetch(`/api/get-applications/${user_id}`)
+            .then(response => response.json())
+            .then(data => {
+                if (data.success && data.applications && data.applications.length > 0) {
+                    // Merge with localStorage data, avoid duplicates
+                    const existingJobIds = new Set(applications.map(a => a.jobTitle + a.company));
+                    data.applications.forEach(app => {
+                        const key = app.job_title + app.company;
+                        if (!existingJobIds.has(key)) {
+                            applications.push({
+                                jobTitle: app.job_title,
+                                company: app.company,
+                                matchScore: app.match_score,
+                                date: app.applied_date,
+                                applied_date: app.applied_date
+                            });
+                        }
+                    });
+                    // Save merged data back to localStorage
+                    localStorage.setItem(`applications_${user_id}`, JSON.stringify(applications));
+                }
+                displayApplications(applications);
+            })
+            .catch(error => {
+                console.error('Error fetching applications from DB:', error);
+                displayApplications(applications);
+            });
+        }
+        
+        function displayApplications(applications) {
+            const appsContent = document.getElementById('applicationsContent');
+            
+            if (!appsContent) return;
+            
+            if (applications && applications.length > 0) {
+                let appsHTML = `
+                    <div style="max-height: 400px; overflow-y: auto;">
+                        <h4 style="margin-bottom: 15px; color: var(--dark-color);">Recent Applications (${applications.length})</h4>
+                `;
+                
+                applications.slice(0, 5).forEach(app => {
+                    appsHTML += `
+                        <div style="padding: 15px; border-bottom: 1px solid #eee; margin-bottom: 10px; background: #fafafa; border-radius: 8px;">
+                            <div style="display: flex; justify-content: space-between; align-items: center;">
+                                <div>
+                                    <strong style="font-size: 1rem;">${app.jobTitle || app.job_title || 'Job'}</strong>
+                                    <p style="color: #666; font-size: 0.9rem; margin: 5px 0;">${app.company || 'Company'}</p>
+                                </div>
+                                <div style="text-align: right;">
+                                    <span style="background: ${(app.matchScore || app.match_score || 0) >= 80 ? '#e8f5e9' : '#fff3e0'}; color: ${(app.matchScore || app.match_score || 0) >= 80 ? '#2e7d32' : '#ff9800'}; padding: 4px 12px; border-radius: 20px; font-size: 0.8rem; font-weight: 600;">
+                                        ${app.matchScore || app.match_score || 0}% Match
+                                    </span>
+                                    <p style="color: #999; font-size: 0.7rem; margin-top: 5px;">${app.date || app.applied_date || new Date().toLocaleDateString()}</p>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                });
+                
+                if (applications.length > 5) {
+                    appsHTML += `<p style="text-align: center; margin-top: 15px; color: #666;">+${applications.length - 5} more applications</p>`;
+                }
+                
+                appsHTML += `</div>`;
+                appsContent.innerHTML = appsHTML;
+            } else {
+                appsContent.innerHTML = `
+                    <div class="empty-state" style="padding: 30px;">
+                        <i class="fas fa-paper-plane"></i>
+                        <h3>No Applications Yet</h3>
+                        <p>You haven't applied to any jobs yet.</p>
+                        <a href="jobs.html" class="btn-primary" style="padding: 10px 20px; font-size: 0.9rem;">
+                            <i class="fas fa-briefcase"></i> Browse Jobs
+                        </a>
+                    </div>
+                `;
+            }
+        }
+        
+        function getJobRecommendations() {
+            const user_id = localStorage.getItem('user_id');
+            
+            // Create modal if not exists
+            if (!document.getElementById('jobRecommendationsModal')) {
+                createJobModal();
+            }
+            
+            // Show modal with loading
+            document.getElementById('jobRecommendationsModal').style.display = 'flex';
+            document.getElementById('jobModalContent').innerHTML = `
+                <div style="text-align: center; padding: 50px;">
+                    <div class="loading" style="margin: 20px auto;"></div>
+                    <h3>🤖 AI is analyzing your profile...</h3>
+                </div>
+            `;
+            
+            fetch(`/api/get-recommendations/${user_id}`)
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    displayRecommendations(data.recommendations);
+                } else {
+                    showError(data.message);
+                }
+            })
+            .catch(error => {
+                showError('Connection error');
+            });
+        }
+        
+        function displayRecommendations(recs) {
+            const content = document.getElementById('jobModalContent');
+            
+            if (!recs || !recs.recommendations || recs.recommendations.length === 0) {
+                content.innerHTML = `
+                    <div style="text-align: center; padding: 50px;">
+                        <i class="fas fa-search" style="font-size: 4rem; color: #adb5bd;"></i>
+                        <h3>No Jobs Found</h3>
+                        <p>Try adding more skills to your resume.</p>
+                        <button onclick="closeJobModal()" class="btn-primary">Close</button>
+                    </div>
+                `;
+                return;
+            }
+            
+            // Get user skills
+            let userSkillsList = [];
+            if (recs.skill_summary && recs.skill_summary.user_skills) {
+                userSkillsList = recs.skill_summary.user_skills.map(s => s.toLowerCase());
+            } else {
+                const storedSkills = localStorage.getItem('userSkills');
+                if (storedSkills) {
+                    userSkillsList = JSON.parse(storedSkills).map(s => s.toLowerCase());
+                }
+            }
+            
+            let html = `
+                <div style="background: linear-gradient(135deg, #4361ee, #3a0ca3); color: white; padding: 20px; border-radius: 12px; margin-bottom: 20px;">
+                    <h3 style="margin: 0;">🎯 Top ${recs.recommendations.length} Job Matches</h3>
+                    <p>Based on your ${userSkillsList.length} skills</p>
+                </div>
+                <div style="max-height: 500px; overflow-y: auto; padding-right: 10px;">
+            `;
+            
+            recs.recommendations.slice(0, 10).forEach(job => {
+                const j = job.job;
+                const score = job.match_score;
+                const missing = job.missing_skills || [];
+                
+                const mustHaveSkills = j.must_have_skills || [];
+                const missingMustHave = missing.filter(s => s.type === 'must_have').map(s => s.skill);
+                const hasSkills = mustHaveSkills.filter(skill => 
+                    userSkillsList.includes(skill.toLowerCase())
+                );
+                
+                let matchColor = '#f44336';
+                if (score >= 90) matchColor = '#4CAF50';
+                else if (score >= 75) matchColor = '#8BC34A';
+                else if (score >= 60) matchColor = '#FF9800';
+                
+                html += `
+                    <div style="background: white; border-radius: 10px; padding: 20px; margin-bottom: 15px; border: 1px solid #e0e0e0;">
+                        <div style="display: flex; justify-content: space-between;">
+                            <div>
+                                <h4 style="color: #4361ee; margin: 0;">${j.job_title}</h4>
+                                <p style="color: #666;">${j.company} • ${j.location || 'Remote'}</p>
+                            </div>
+                            <span style="background: ${matchColor}; color: white; padding: 5px 15px; border-radius: 20px; font-weight: 600;">
+                                ${score}% Match
+                            </span>
+                        </div>
+                        <div style="margin: 15px 0;">
+                            <p style="font-weight: 600; margin: 0 0 8px 0; color: #2e7d32;">✓ Skills you have:</p>
+                            <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px;">
+                                ${hasSkills.length > 0 ? 
+                                    hasSkills.map(s => `<span style="background: #e8f5e9; color: #2e7d32; padding: 4px 12px; border-radius: 20px;">${s}</span>`).join('') : 
+                                    '<span style="color: #999;">None</span>'
+                                }
+                            </div>
+                            ${missingMustHave.length > 0 ? `
+                                <p style="font-weight: 600; margin: 8px 0 8px 0; color: #c62828;">✗ Missing must-have skills:</p>
+                                <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+                                    ${missingMustHave.map(s => `<span style="background: #ffebee; color: #c62828; padding: 4px 12px; border-radius: 20px;">${s}</span>`).join('')}
+                                </div>
+                            ` : ''}
+                        </div>
+                        <button onclick="applyFromDashboard(${j.job_id}, '${j.job_title}', '${j.company}', ${score})" class="btn-primary" style="width: 100%; padding: 10px;">
+                            Apply Now
+                        </button>
+                    </div>
+                `;
+            });
+            
+            html += '</div>';
+            html += `<button onclick="closeJobModal()" class="btn-secondary" style="margin-top: 20px; width: 100%;">Close</button>`;
+            
+            content.innerHTML = html;
+        }
+        
+        function applyFromDashboard(jobId, title, company, score) {
+            const user_id = localStorage.getItem('user_id');
+            
+            fetch('/api/apply-job', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ user_id: parseInt(user_id), job_id: jobId, match_score: score })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    alert('✅ Applied successfully!');
+                    
+                    // Save to localStorage
+                    const apps = JSON.parse(localStorage.getItem(`applications_${user_id}`) || '[]');
+                    apps.unshift({
+                        jobTitle: title,
+                        company: company,
+                        matchScore: score,
+                        date: new Date().toLocaleDateString()
+                    });
+                    localStorage.setItem(`applications_${user_id}`, JSON.stringify(apps));
+                    
+                    closeJobModal();
+                    // Reload applications display
+                    fetchApplications(user_id);
+                } else {
+                    alert('Error: ' + data.message);
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                alert('Error applying. Please try again.');
+            });
+        }
+        
+        function createJobModal() {
+            const modal = document.createElement('div');
+            modal.id = 'jobRecommendationsModal';
+            modal.className = 'modal';
+            modal.innerHTML = `
+                <div class="modal-content" style="max-width: 800px;">
+                    <div class="modal-header">
+                        <h2>AI Job Recommendations</h2>
+                        <button onclick="closeJobModal()" class="close-btn">✕</button>
+                    </div>
+                    <div class="modal-body" id="jobModalContent"></div>
+                </div>
+            `;
+            document.body.appendChild(modal);
+        }
+        
+        function closeJobModal() {
+            const modal = document.getElementById('jobRecommendationsModal');
+            if (modal) modal.style.display = 'none';
+        }
+        
+        function showError(msg) {
+            document.getElementById('jobModalContent').innerHTML = `
+                <div style="text-align: center; padding: 50px; color: #f44336;">
+                    <h3>❌ Error</h3>
+                    <p>${msg}</p>
+                    <button onclick="closeJobModal()" class="btn-primary">Close</button>
+                </div>
+            `;
+        }
+        
+        function closeAlert(alertId) {
+            document.getElementById(alertId).style.display = 'none';
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,1164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Recommendations - AI Resume Builder</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">
+                <i class="fas fa-robot"></i> AI<span>Resume</span>Pro
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="resume-builder.html"><i class="fas fa-file-alt"></i> Resume Builder</a></li>
+                <li><a href="upload-resume.html"><i class="fas fa-upload"></i> Upload Resume</a></li>
+                <li><a href="jobs.html" class="active"><i class="fas fa-briefcase"></i> Jobs</a></li>
+                <li><a href="dashboard.html"><i class="fas fa-chart-line"></i> Dashboard</a></li>
+            </ul>
+            
+            <!-- User info will be dynamically added here -->
+            <div id="userNavSection" class="user-info-nav">
+                <div id="userAvatarNav" class="user-avatar"></div>
+                <span id="userNameNav" class="user-name-nav"></span>
+                <button id="logoutBtnNav" class="logout-btn-nav">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </div>
+            
+            <!-- Login button (shown when not logged in) -->
+            <a href="login.html" id="loginButtonNav" class="btn-login">
+                <i class="fas fa-sign-in-alt"></i> Login
+            </a>
+            
+            <div class="menu-toggle">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>AI-Powered Job Recommendations</h1>
+            <p>Find your dream job with AI-matched recommendations based on your skills and experience</p>
+        </div>
+    </section>
+
+    <!-- Jobs Page Content -->
+    <section class="jobs-page">
+        <div class="container">
+            <!-- Filters -->
+            <div class="jobs-filters">
+                <h2 style="margin-bottom: 25px; color: #333;">Find Your Perfect Job</h2>
+                
+                <div class="filters-grid">
+                    <div class="filter-group">
+                        <label for="jobSearch"><i class="fas fa-search"></i> Search Jobs</label>
+                        <input type="text" id="jobSearch" class="filter-control" placeholder="Job title, company, or keyword">
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label for="filterExperience"><i class="fas fa-chart-line"></i> Experience Level</label>
+                        <select id="filterExperience" class="filter-control">
+                            <option value="">All Experience Levels</option>
+                            <option value="internship">Internship</option>
+                            <option value="entry">Entry Level (0-2 yrs)</option>
+                            <option value="mid">Mid Level (2-5 yrs)</option>
+                            <option value="senior">Senior Level (5+ yrs)</option>
+                        </select>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label for="filterLocation"><i class="fas fa-map-marker-alt"></i> Location</label>
+                        <select id="filterLocation" class="filter-control">
+                            <option value="">All Locations</option>
+                            <option value="remote">Remote</option>
+                            <option value="hybrid">Hybrid</option>
+                            <option value="onsite">On-site</option>
+                            <option value="india">India</option>
+                            <option value="usa">USA</option>
+                            <option value="europe">Europe</option>
+                        </select>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label for="filterSalary"><i class="fas fa-money-bill-wave"></i> Salary Range</label>
+                        <select id="filterSalary" class="filter-control">
+                            <option value="">Any Salary</option>
+                            <option value="5l">₹5,00,000+</option>
+                            <option value="10l">₹10,00,000+</option>
+                            <option value="15l">₹15,00,000+</option>
+                            <option value="20l">₹20,00,000+</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="filter-actions">
+                    <button id="filterBtn" class="btn-primary" onclick="filterJobs()">
+                        <i class="fas fa-filter"></i> Filter Jobs
+                    </button>
+                    <button id="resetBtn" class="btn-secondary" onclick="resetFilters()">
+                        <i class="fas fa-redo"></i> Reset Filters
+                    </button>
+                </div>
+            </div>
+
+            <!-- Modified: Removed Jobs Matched and Average Match Score, kept only Applications Applied -->
+            <div style="background: linear-gradient(135deg, #4361ee, #3a0ca3); color: white; padding: 25px; border-radius: 15px; margin-bottom: 30px;">
+                <div style="display: grid; grid-template-columns: repeat(1, 1fr); gap: 20px; text-align: center;">
+                    <div>
+                        <div style="font-size: 2.5rem; font-weight: 800;" id="applicationsAppliedCount">0</div>
+                        <div>Applications Applied</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Jobs Container -->
+            <h2 style="margin-bottom: 20px; color: #333;">Recommended Jobs For You</h2>
+            <p style="color: #666; margin-bottom: 30px;">Based on your resume and skills, here are personalized job recommendations:</p>
+            
+            <div class="jobs-container" id="jobsContainer">
+                <!-- Job 1 -->
+                <div class="job-card" data-experience="mid" data-location="remote" data-salary="1200000" data-match="95">
+                    <div class="job-header">
+                        <div>
+                            <h3 class="job-title">Senior Full Stack Developer</h3>
+                            <p class="job-company">Google • Bangalore, India</p>
+                            <p class="job-location"><i class="fas fa-map-marker-alt"></i> Remote</p>
+                        </div>
+                        <div class="match-badge">95% Match</div>
+                    </div>
+                    
+                    <div class="job-meta">
+                        <div class="meta-item">
+                            <i class="fas fa-money-bill-wave"></i>
+                            <span>₹12,00,000 - ₹18,00,000</span>
+                        </div>
+                        <div class="meta-item">
+                            <i class="fas fa-clock"></i>
+                            <span>Full-time</span>
+                        </div>
+                        <div class="meta-item">
+                            <i class="fas fa-calendar"></i>
+                            <span>Posted 2 days ago</span>
+                        </div>
+                    </div>
+                    
+                    <p class="job-description">
+                        Develop scalable web applications using modern technologies. Lead technical decisions and mentor junior developers.
+                    </p>
+                    
+                    <div class="job-skills">
+                        <span class="job-skill">React</span>
+                        <span class="job-skill">Node.js</span>
+                        <span class="job-skill">TypeScript</span>
+                        <span class="job-skill">AWS</span>
+                        <span class="job-skill">MongoDB</span>
+                    </div>
+                    
+                    <div class="job-actions">
+                        <div class="salary">
+                            <i class="fas fa-money-bill-wave"></i> ₹12L - ₹18L
+                        </div>
+                        <button class="btn-primary apply-btn" data-job-id="1" data-job-title="Senior Full Stack Developer" data-company="Google">
+                            <i class="fas fa-paper-plane"></i> Apply Now
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Job 2 -->
+                <div class="job-card" data-experience="mid" data-location="hybrid" data-salary="1100000" data-match="92">
+                    <div class="job-header">
+                        <div>
+                            <h3 class="job-title">Machine Learning Engineer</h3>
+                            <p class="job-company">Microsoft • Hyderabad, India</p>
+                            <p class="job-location"><i class="fas fa-map-marker-alt"></i> Hybrid</p>
+                        </div>
+                        <div class="match-badge">92% Match</div>
+                    </div>
+                    
+                    <div class="job-meta">
+                        <div class="meta-item">
+                            <i class="fas fa-money-bill-wave"></i>
+                            <span>₹11,00,000 - ₹16,00,000</span>
+                        </div>
+                        <div class="meta-item">
+                            <i class="fas fa-clock"></i>
+                            <span>Full-time</span>
+                        </div>
+                        <div class="meta-item">
+                            <i class="fas fa-calendar"></i>
+                            <span>Posted 1 week ago</span>
+                        </div>
+                    </div>
+                    
+                    <p class="job-description">
+                        Build and deploy machine learning models for recommendation systems. Work with large datasets and NLP technologies.
+                    </p>
+                    
+                    <div class="job-skills">
+                        <span class="job-skill">Python</span>
+                        <span class="job-skill">TensorFlow</span>
+                        <span class="job-skill">PyTorch</span>
+                        <span class="job-skill">NLP</span>
+                        <span class="job-skill">AWS</span>
+                    </div>
+                    
+                    <div class="job-actions">
+                        <div class="salary">
+                            <i class="fas fa-money-bill-wave"></i> ₹11L - ₹16L
+                        </div>
+                        <button class="btn-primary apply-btn" data-job-id="2" data-job-title="Machine Learning Engineer" data-company="Microsoft">
+                            <i class="fas fa-paper-plane"></i> Apply Now
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Job 3 -->
+                <div class="job-card" data-experience="entry" data-location="remote" data-salary="850000" data-match="88">
+                    <div class="job-header">
+                        <div>
+                            <h3 class="job-title">Frontend Developer</h3>
+                            <p class="job-company">Flipkart • Bangalore, India</p>
+                            <p class="job-location"><i class="fas fa-map-marker-alt"></i> Remote</p>
+                        </div>
+                        <div class="match-badge">88% Match</div>
+                    </div>
+                    
+                    <div class="job-meta">
+                        <div class="meta-item">
+                            <i class="fas fa-money-bill-wave"></i>
+                            <span>₹8,50,000 - ₹12,00,000</span>
+                        </div>
+                        <div class="meta-item">
+                            <i class="fas fa-clock"></i>
+                            <span>Full-time</span>
+                        </div>
+                        <div class="meta-item">
+                            <i class="fas fa-calendar"></i>
+                            <span>Posted 3 days ago</span>
+                        </div>
+                    </div>
+                    
+                    <p class="job-description">
+                        Create beautiful and responsive user interfaces for e-commerce platform. Work with design team on new features.
+                    </p>
+                    
+                    <div class="job-skills">
+                        <span class="job-skill">React</span>
+                        <span class="job-skill">JavaScript</span>
+                        <span class="job-skill">CSS3</span>
+                        <span class="job-skill">Redux</span>
+                        <span class="job-skill">GraphQL</span>
+                    </div>
+                    
+                    <div class="job-actions">
+                        <div class="salary">
+                            <i class="fas fa-money-bill-wave"></i> ₹8.5L - ₹12L
+                        </div>
+                        <button class="btn-primary apply-btn" data-job-id="3" data-job-title="Frontend Developer" data-company="Flipkart">
+                            <i class="fas fa-paper-plane"></i> Apply Now
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Job 4 -->
+                <div class="job-card" data-experience="senior" data-location="onsite" data-salary="1500000" data-match="90">
+                    <div class="job-header">
+                        <div>
+                            <h3 class="job-title">DevOps Engineer</h3>
+                            <p class="job-company">Amazon • Bangalore, India</p>
+                            <p class="job-location"><i class="fas fa-map-marker-alt"></i> On-site</p>
+                        </div>
+                        <div class="match-badge">90% Match</div>
+                    </div>
+                    
+                    <div class="job-meta">
+                        <div class="meta-item">
+                            <i class="fas fa-money-bill-wave"></i>
+                            <span>₹15,00,000 - ₹22,00,000</span>
+                        </div>
+                        <div class="meta-item">
+                            <i class="fas fa-clock"></i>
+                            <span>Full-time</span>
+                        </div>
+                        <div class="meta-item">
+                            <i class="fas fa-calendar"></i>
+                            <span>Posted 5 days ago</span>
+                        </div>
+                    </div>
+                    
+                    <p class="job-description">
+                        Design and implement cloud infrastructure, CI/CD pipelines, and monitoring solutions for enterprise applications.
+                    </p>
+                    
+                    <div class="job-skills">
+                        <span class="job-skill">AWS</span>
+                        <span class="job-skill">Docker</span>
+                        <span class="job-skill">Kubernetes</span>
+                        <span class="job-skill">Terraform</span>
+                        <span class="job-skill">Python</span>
+                    </div>
+                    
+                    <div class="job-actions">
+                        <div class="salary">
+                            <i class="fas fa-money-bill-wave"></i> ₹15L - ₹22L
+                        </div>
+                        <button class="btn-primary apply-btn" data-job-id="4" data-job-title="DevOps Engineer" data-company="Amazon">
+                            <i class="fas fa-paper-plane"></i> Apply Now
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Job 5 -->
+                <div class="job-card" data-experience="internship" data-location="hybrid" data-salary="25000" data-match="85">
+                    <div class="job-header">
+                        <div>
+                            <h3 class="job-title">Software Engineering Intern</h3>
+                            <p class="job-company">TCS • Chennai, India</p>
+                            <p class="job-location"><i class="fas fa-map-marker-alt"></i> Hybrid</p>
+                        </div>
+                        <div class="match-badge">85% Match</div>
+                    </div>
+                    
+                    <div class="job-meta">
+                        <div class="meta-item">
+                            <i class="fas fa-money-bill-wave"></i>
+                            <span>₹25,000/month</span>
+                        </div>
+                        <div class="meta-item">
+                            <i class="fas fa-clock"></i>
+                            <span>Internship</span>
+                        </div>
+                        <div class="meta-item">
+                            <i class="fas fa-calendar"></i>
+                            <span>Posted 1 week ago</span>
+                        </div>
+                    </div>
+                    
+                    <p class="job-description">
+                        Summer internship for students to work on real projects, learn from senior engineers, and develop professional skills.
+                    </p>
+                    
+                    <div class="job-skills">
+                        <span class="job-skill">Java</span>
+                        <span class="job-skill">Spring Boot</span>
+                        <span class="job-skill">SQL</span>
+                        <span class="job-skill">Git</span>
+                        <span class="job-skill">Agile</span>
+                    </div>
+                    
+                    <div class="job-actions">
+                        <div class="salary">
+                            <i class="fas fa-money-bill-wave"></i> ₹25,000/month
+                        </div>
+                        <button class="btn-primary apply-btn" data-job-id="5" data-job-title="Software Engineering Intern" data-company="TCS">
+                            <i class="fas fa-paper-plane"></i> Apply Now
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Job 6 -->
+                <div class="job-card" data-experience="mid" data-location="remote" data-salary="950000" data-match="87">
+                    <div class="job-header">
+                        <div>
+                            <h3 class="job-title">Backend Developer</h3>
+                            <p class="job-company">Swiggy • Bangalore, India</p>
+                            <p class="job-location"><i class="fas fa-map-marker-alt"></i> Remote</p>
+                        </div>
+                        <div class="match-badge">87% Match</div>
+                    </div>
+                    
+                    <div class="job-meta">
+                        <div class="meta-item">
+                            <i class="fas fa-money-bill-wave"></i>
+                            <span>₹9,50,000 - ₹14,00,000</span>
+                        </div>
+                        <div class="meta-item">
+                            <i class="fas fa-clock"></i>
+                            <span>Full-time</span>
+                        </div>
+                        <div class="meta-item">
+                            <i class="fas fa-calendar"></i>
+                            <span>Posted 4 days ago</span>
+                        </div>
+                    </div>
+                    
+                    <p class="job-description">
+                        Build scalable microservices for food delivery platform. Optimize performance and work with large-scale distributed systems.
+                    </p>
+                    
+                    <div class="job-skills">
+                        <span class="job-skill">Java</span>
+                        <span class="job-skill">Spring Boot</span>
+                        <span class="job-skill">Kafka</span>
+                        <span class="job-skill">Redis</span>
+                        <span class="job-skill">Docker</span>
+                    </div>
+                    
+                    <div class="job-actions">
+                        <div class="salary">
+                            <i class="fas fa-money-bill-wave"></i> ₹9.5L - ₹14L
+                        </div>
+                        <button class="btn-primary apply-btn" data-job-id="6" data-job-title="Backend Developer" data-company="Swiggy">
+                            <i class="fas fa-paper-plane"></i> Apply Now
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Job 7 -->
+                <div class="job-card" data-experience="senior" data-location="onsite" data-salary="1800000" data-match="93">
+                    <div class="job-header">
+                        <div>
+                            <h3 class="job-title">Data Scientist</h3>
+                            <p class="job-company">Ola • Bangalore, India</p>
+                            <p class="job-location"><i class="fas fa-map-marker-alt"></i> On-site</p>
+                        </div>
+                        <div class="match-badge">93% Match</div>
+                    </div>
+                    
+                    <div class="job-meta">
+                        <div class="meta-item">
+                            <i class="fas fa-money-bill-wave"></i>
+                            <span>₹18,00,000 - ₹25,00,000</span>
+                        </div>
+                        <div class="meta-item">
+                            <i class="fas fa-clock"></i>
+                            <span>Full-time</span>
+                        </div>
+                        <div class="meta-item">
+                            <i class="fas fa-calendar"></i>
+                            <span>Posted 6 days ago</span>
+                        </div>
+                    </div>
+                    
+                    <p class="job-description">
+                        Analyze transportation data, build predictive models, and develop algorithms for route optimization and demand forecasting.
+                    </p>
+                    
+                    <div class="job-skills">
+                        <span class="job-skill">Python</span>
+                        <span class="job-skill">R</span>
+                        <span class="job-skill">Machine Learning</span>
+                        <span class="job-skill">Big Data</span>
+                        <span class="job-skill">Statistics</span>
+                    </div>
+                    
+                    <div class="job-actions">
+                        <div class="salary">
+                            <i class="fas fa-money-bill-wave"></i> ₹18L - ₹25L
+                        </div>
+                        <button class="btn-primary apply-btn" data-job-id="7" data-job-title="Data Scientist" data-company="Ola">
+                            <i class="fas fa-paper-plane"></i> Apply Now
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Job 8 -->
+                <div class="job-card" data-experience="mid" data-location="remote" data-salary="1000000" data-match="86">
+                    <div class="job-header">
+                        <div>
+                            <h3 class="job-title">Mobile App Developer</h3>
+                            <p class="job-company">PhonePe • Bangalore, India</p>
+                            <p class="job-location"><i class="fas fa-map-marker-alt"></i> Remote</p>
+                        </div>
+                        <div class="match-badge">86% Match</div>
+                    </div>
+                    
+                    <div class="job-meta">
+                        <div class="meta-item">
+                            <i class="fas fa-money-bill-wave"></i>
+                            <span>₹10,00,000 - ₹15,00,000</span>
+                        </div>
+                        <div class="meta-item">
+                            <i class="fas fa-clock"></i>
+                            <span>Full-time</span>
+                        </div>
+                        <div class="meta-item">
+                            <i class="fas fa-calendar"></i>
+                            <span>Posted 2 weeks ago</span>
+                        </div>
+                    </div>
+                    
+                    <p class="job-description">
+                        Develop and maintain mobile applications for payment platform. Work on new features and performance optimization.
+                    </p>
+                    
+                    <div class="job-skills">
+                        <span class="job-skill">Kotlin</span>
+                        <span class="job-skill">Java</span>
+                        <span class="job-skill">Android SDK</span>
+                        <span class="job-skill">REST API</span>
+                        <span class="job-skill">Mobile UI</span>
+                    </div>
+                    
+                    <div class="job-actions">
+                        <div class="salary">
+                            <i class="fas fa-money-bill-wave"></i> ₹10L - ₹15L
+                        </div>
+                        <button class="btn-primary apply-btn" data-job-id="8" data-job-title="Mobile App Developer" data-company="PhonePe">
+                            <i class="fas fa-paper-plane"></i> Apply Now
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Job 9 -->
+                <div class="job-card" data-experience="entry" data-location="hybrid" data-salary="750000" data-match="82">
+                    <div class="job-header">
+                        <div>
+                            <h3 class="job-title">QA Automation Engineer</h3>
+                            <p class="job-company">Zoho • Chennai, India</p>
+                            <p class="job-location"><i class="fas fa-map-marker-alt"></i> Hybrid</p>
+                        </div>
+                        <div class="match-badge">82% Match</div>
+                    </div>
+                    
+                    <div class="job-meta">
+                        <div class="meta-item">
+                            <i class="fas fa-money-bill-wave"></i>
+                            <span>₹7,50,000 - ₹11,00,000</span>
+                        </div>
+                        <div class="meta-item">
+                            <i class="fas fa-clock"></i>
+                            <span>Full-time</span>
+                        </div>
+                        <div class="meta-item">
+                            <i class="fas fa-calendar"></i>
+                            <span>Posted 1 week ago</span>
+                        </div>
+                    </div>
+                    
+                    <p class="job-description">
+                        Design and implement automated testing frameworks for software products. Ensure high quality and reliability.
+                    </p>
+                    
+                    <div class="job-skills">
+                        <span class="job-skill">Selenium</span>
+                        <span class="job-skill">Java</span>
+                        <span class="job-skill">TestNG</span>
+                        <span class="job-skill">Jenkins</span>
+                        <span class="job-skill">API Testing</span>
+                    </div>
+                    
+                    <div class="job-actions">
+                        <div class="salary">
+                            <i class="fas fa-money-bill-wave"></i> ₹7.5L - ₹11L
+                        </div>
+                        <button class="btn-primary apply-btn" data-job-id="9" data-job-title="QA Automation Engineer" data-company="Zoho">
+                            <i class="fas fa-paper-plane"></i> Apply Now
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Job 10 -->
+                <div class="job-card" data-experience="senior" data-location="remote" data-salary="1600000" data-match="94">
+                    <div class="job-header">
+                        <div>
+                            <h3 class="job-title">Cloud Solutions Architect</h3>
+                            <p class="job-company">IBM • Bangalore, India</p>
+                            <p class="job-location"><i class="fas fa-map-marker-alt"></i> Remote</p>
+                        </div>
+                        <div class="match-badge">94% Match</div>
+                    </div>
+                    
+                    <div class="job-meta">
+                        <div class="meta-item">
+                            <i class="fas fa-money-bill-wave"></i>
+                            <span>₹16,00,000 - ₹23,00,000</span>
+                        </div>
+                        <div class="meta-item">
+                            <i class="fas fa-clock"></i>
+                            <span>Full-time</span>
+                        </div>
+                        <div class="meta-item">
+                            <i class="fas fa-calendar"></i>
+                            <span>Posted 3 days ago</span>
+                        </div>
+                    </div>
+                    
+                    <p class="job-description">
+                        Design cloud architecture solutions for enterprise clients. Lead migration projects and provide technical guidance.
+                    </p>
+                    
+                    <div class="job-skills">
+                        <span class="job-skill">AWS</span>
+                        <span class="job-skill">Azure</span>
+                        <span class="job-skill">Cloud Security</span>
+                        <span class="job-skill">Microservices</span>
+                        <span class="job-skill">Kubernetes</span>
+                    </div>
+                    
+                    <div class="job-actions">
+                        <div class="salary">
+                            <i class="fas fa-money-bill-wave"></i> ₹16L - ₹23L
+                        </div>
+                        <button class="btn-primary apply-btn" data-job-id="10" data-job-title="Cloud Solutions Architect" data-company="IBM">
+                            <i class="fas fa-paper-plane"></i> Apply Now
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Job 11 -->
+                <div class="job-card" data-experience="mid" data-location="india" data-salary="800000" data-match="84">
+                    <div class="job-header">
+                        <div>
+                            <h3 class="job-title">Full Stack Developer</h3>
+                            <p class="job-company">Infosys • Bangalore, India</p>
+                            <p class="job-location"><i class="fas fa-map-marker-alt"></i> India</p>
+                        </div>
+                        <div class="match-badge">84% Match</div>
+                    </div>
+                    
+                    <div class="job-meta">
+                        <div class="meta-item">
+                            <i class="fas fa-money-bill-wave"></i>
+                            <span>₹8,00,000 - ₹12,00,000</span>
+                        </div>
+                        <div class="meta-item">
+                            <i class="fas fa-clock"></i>
+                            <span>Full-time</span>
+                        </div>
+                        <div class="meta-item">
+                            <i class="fas fa-calendar"></i>
+                            <span>Posted 5 days ago</span>
+                        </div>
+                    </div>
+                    
+                    <p class="job-description">
+                        Develop enterprise applications for global clients. Work with Java and Angular frameworks in agile environment.
+                    </p>
+                    
+                    <div class="job-skills">
+                        <span class="job-skill">Java</span>
+                        <span class="job-skill">Angular</span>
+                        <span class="job-skill">Spring Boot</span>
+                        <span class="job-skill">Oracle</span>
+                        <span class="job-skill">Agile</span>
+                    </div>
+                    
+                    <div class="job-actions">
+                        <div class="salary">
+                            <i class="fas fa-money-bill-wave"></i> ₹8L - ₹12L
+                        </div>
+                        <button class="btn-primary apply-btn" data-job-id="11" data-job-title="Full Stack Developer" data-company="Infosys">
+                            <i class="fas fa-paper-plane"></i> Apply Now
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Job 12 -->
+                <div class="job-card" data-experience="senior" data-location="europe" data-salary="1400000" data-match="89">
+                    <div class="job-header">
+                        <div>
+                            <h3 class="job-title">AI Research Scientist</h3>
+                            <p class="job-company">DeepMind • London, UK</p>
+                            <p class="job-location"><i class="fas fa-map-marker-alt"></i> Europe</p>
+                        </div>
+                        <div class="match-badge">89% Match</div>
+                    </div>
+                    
+                    <div class="job-meta">
+                        <div class="meta-item">
+                            <i class="fas fa-money-bill-wave"></i>
+                            <span>₹1,20,00,000 - ₹1,80,00,000</span>
+                        </div>
+                        <div class="meta-item">
+                            <i class="fas fa-clock"></i>
+                            <span>Full-time</span>
+                        </div>
+                        <div class="meta-item">
+                            <i class="fas fa-calendar"></i>
+                            <span>Posted 2 weeks ago</span>
+                        </div>
+                    </div>
+                    
+                    <p class="job-description">
+                        Conduct cutting-edge research in artificial intelligence. Publish papers and develop novel algorithms for AI systems.
+                    </p>
+                    
+                    <div class="job-skills">
+                        <span class="job-skill">Python</span>
+                        <span class="job-skill">Deep Learning</span>
+                        <span class="job-skill">Research</span>
+                        <span class="job-skill">PyTorch</span>
+                        <span class="job-skill">NLP</span>
+                    </div>
+                    
+                    <div class="job-actions">
+                        <div class="salary">
+                            <i class="fas fa-money-bill-wave"></i> ₹1.2Cr - ₹1.8Cr
+                        </div>
+                        <button class="btn-primary apply-btn" data-job-id="12" data-job-title="AI Research Scientist" data-company="DeepMind">
+                            <i class="fas fa-paper-plane"></i> Apply Now
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Job 13 -->
+                <div class="job-card" data-experience="entry" data-location="remote" data-salary="700000" data-match="81">
+                    <div class="job-header">
+                        <div>
+                            <h3 class="job-title">Junior Data Analyst</h3>
+                            <p class="job-company">Salesforce • Bangalore, India</p>
+                            <p class="job-location"><i class="fas fa-map-marker-alt"></i> Remote</p>
+                        </div>
+                        <div class="match-badge">81% Match</div>
+                    </div>
+                    
+                    <div class="job-meta">
+                        <div class="meta-item">
+                            <i class="fas fa-money-bill-wave"></i>
+                            <span>₹7,00,000 - ₹9,50,000</span>
+                        </div>
+                        <div class="meta-item">
+                            <i class="fas fa-clock"></i>
+                            <span>Full-time</span>
+                        </div>
+                        <div class="meta-item">
+                            <i class="fas fa-calendar"></i>
+                            <span>Posted 4 days ago</span>
+                        </div>
+                    </div>
+                    
+                    <p class="job-description">
+                        Analyze customer data, create reports, and provide insights to improve business decisions and product development.
+                    </p>
+                    
+                    <div class="job-skills">
+                        <span class="job-skill">SQL</span>
+                        <span class="job-skill">Excel</span>
+                        <span class="job-skill">Tableau</span>
+                        <span class="job-skill">Statistics</span>
+                        <span class="job-skill">Python</span>
+                    </div>
+                    
+                    <div class="job-actions">
+                        <div class="salary">
+                            <i class="fas fa-money-bill-wave"></i> ₹7L - ₹9.5L
+                        </div>
+                        <button class="btn-primary apply-btn" data-job-id="13" data-job-title="Junior Data Analyst" data-company="Salesforce">
+                            <i class="fas fa-paper-plane"></i> Apply Now
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Job 14 -->
+                <div class="job-card" data-experience="mid" data-location="hybrid" data-salary="1300000" data-match="91">
+                    <div class="job-header">
+                        <div>
+                            <h3 class="job-title">Security Engineer</h3>
+                            <p class="job-company">Cisco • Bangalore, India</p>
+                            <p class="job-location"><i class="fas fa-map-marker-alt"></i> Hybrid</p>
+                        </div>
+                        <div class="match-badge">91% Match</div>
+                    </div>
+                    
+                    <div class="job-meta">
+                        <div class="meta-item">
+                            <i class="fas fa-money-bill-wave"></i>
+                            <span>₹13,00,000 - ₹19,00,000</span>
+                        </div>
+                        <div class="meta-item">
+                            <i class="fas fa-clock"></i>
+                            <span>Full-time</span>
+                        </div>
+                        <div class="meta-item">
+                            <i class="fas fa-calendar"></i>
+                            <span>Posted 1 week ago</span>
+                        </div>
+                    </div>
+                    
+                    <p class="job-description">
+                        Design and implement security systems, conduct vulnerability assessments, and protect network infrastructure.
+                    </p>
+                    
+                    <div class="job-skills">
+                        <span class="job-skill">Cybersecurity</span>
+                        <span class="job-skill">Network Security</span>
+                        <span class="job-skill">Python</span>
+                        <span class="job-skill">Firewalls</span>
+                        <span class="job-skill">SIEM</span>
+                    </div>
+                    
+                    <div class="job-actions">
+                        <div class="salary">
+                            <i class="fas fa-money-bill-wave"></i> ₹13L - ₹19L
+                        </div>
+                        <button class="btn-primary apply-btn" data-job-id="14" data-job-title="Security Engineer" data-company="Cisco">
+                            <i class="fas fa-paper-plane"></i> Apply Now
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Job 15 -->
+                <div class="job-card" data-experience="senior" data-location="onsite" data-salary="2000000" data-match="96">
+                    <div class="job-header">
+                        <div>
+                            <h3 class="job-title">Engineering Manager</h3>
+                            <p class="job-company">Apple • Hyderabad, India</p>
+                            <p class="job-location"><i class="fas fa-map-marker-alt"></i> On-site</p>
+                        </div>
+                        <div class="match-badge">96% Match</div>
+                    </div>
+                    
+                    <div class="job-meta">
+                        <div class="meta-item">
+                            <i class="fas fa-money-bill-wave"></i>
+                            <span>₹20,00,000 - ₹30,00,000</span>
+                        </div>
+                        <div class="meta-item">
+                            <i class="fas fa-clock"></i>
+                            <span>Full-time</span>
+                        </div>
+                        <div class="meta-item">
+                            <i class="fas fa-calendar"></i>
+                            <span>Posted 3 days ago</span>
+                        </div>
+                    </div>
+                    
+                    <p class="job-description">
+                        Lead engineering teams, manage projects, and drive technical strategy for iOS applications development.
+                    </p>
+                    
+                    <div class="job-skills">
+                        <span class="job-skill">Leadership</span>
+                        <span class="job-skill">Swift</span>
+                        <span class="job-skill">Project Management</span>
+                        <span class="job-skill">Agile</span>
+                        <span class="job-skill">iOS</span>
+                    </div>
+                    
+                    <div class="job-actions">
+                        <div class="salary">
+                            <i class="fas fa-money-bill-wave"></i> ₹20L - ₹30L
+                        </div>
+                        <button class="btn-primary apply-btn" data-job-id="15" data-job-title="Engineering Manager" data-company="Apple">
+                            <i class="fas fa-paper-plane"></i> Apply Now
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pagination -->
+            <div style="display: flex; justify-content: center; margin-top: 50px; gap: 10px;">
+                <button class="btn-secondary" style="padding: 10px 20px;">
+                    <i class="fas fa-chevron-left"></i> Previous
+                </button>
+                <button class="btn-primary" style="padding: 10px 20px;">1</button>
+                <button class="btn-secondary" style="padding: 10px 20px;">2</button>
+                <button class="btn-secondary" style="padding: 10px 20px;">3</button>
+                <button class="btn-secondary" style="padding: 10px 20px;">4</button>
+                <button class="btn-secondary" style="padding: 10px 20px;">5</button>
+                <button class="btn-secondary" style="padding: 10px 20px;">
+                    Next <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>AI Resume Pro</h3>
+                    <p>AI-powered resume builder and job recommendation system for final year project. Helping students and professionals build better careers.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+                        <li><a href="resume-builder.html"><i class="fas fa-file-alt"></i> Resume Builder</a></li>
+                        <li><a href="jobs.html"><i class="fas fa-briefcase"></i> Job Recommendations</a></li>
+                        <li><a href="dashboard.html"><i class="fas fa-chart-line"></i> Dashboard</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact</h3>
+                    <div class="contact-info">
+                        <p><i class="fas fa-envelope"></i> support@airesumepro.com</p>
+                        <p><i class="fas fa-phone"></i> +1 234 567 8900</p>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 AI Resume Builder & Job Recommendation System. Final Year Project.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+    
+    <script>
+        // Track applications applied
+        let applicationsApplied = localStorage.getItem('applicationsApplied') ? parseInt(localStorage.getItem('applicationsApplied')) : 0;
+        
+        // Update applications count on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            updateApplicationsCount();
+            setupApplyButtons();
+            setupFiltering();
+        });
+        
+        function updateApplicationsCount() {
+            const countElement = document.getElementById('applicationsAppliedCount');
+            if (countElement) {
+                countElement.textContent = applicationsApplied;
+            }
+        }
+        
+        function setupApplyButtons() {
+            // Add event listeners to all apply buttons
+            document.querySelectorAll('.apply-btn').forEach(button => {
+                button.addEventListener('click', function() {
+                    const jobId = this.getAttribute('data-job-id');
+                    const jobTitle = this.getAttribute('data-job-title');
+                    const company = this.getAttribute('data-company');
+                    
+                    applyForJob(jobId, jobTitle, company, this);
+                });
+            });
+        }
+        
+        function applyForJob(jobId, jobTitle, company, buttonElement) {
+            // Show confirmation
+            if (confirm(`Apply for "${jobTitle}" at ${company}?`)) {
+                // Change button to show "Applied"
+                buttonElement.innerHTML = '<i class="fas fa-check"></i> Applied';
+                buttonElement.classList.remove('btn-primary');
+                buttonElement.classList.add('btn-success');
+                buttonElement.disabled = true;
+                
+                // Update applications count
+                applicationsApplied++;
+                localStorage.setItem('applicationsApplied', applicationsApplied);
+                updateApplicationsCount();
+                
+                // Show success message
+                showNotification(`✅ Successfully applied for "${jobTitle}" at ${company}!`, 'success');
+                
+                // Log the application (for demo purposes)
+                console.log(`Applied for job ${jobId}: ${jobTitle} at ${company}`);
+            }
+        }
+        
+        function showNotification(message, type = 'success') {
+            // Create notification element
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                padding: 15px 25px;
+                background: ${type === 'success' ? '#4CAF50' : '#f44336'};
+                color: white;
+                border-radius: 8px;
+                box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+                z-index: 1000;
+                font-weight: 600;
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                animation: slideIn 0.3s ease;
+            `;
+            
+            notification.innerHTML = `
+                <i class="fas ${type === 'success' ? 'fa-check-circle' : 'fa-exclamation-circle'}"></i>
+                ${message}
+            `;
+            
+            document.body.appendChild(notification);
+            
+            // Remove notification after 3 seconds
+            setTimeout(() => {
+                notification.style.animation = 'slideOut 0.3s ease';
+                setTimeout(() => {
+                    document.body.removeChild(notification);
+                }, 300);
+            }, 3000);
+        }
+        
+        // Add animation styles
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes slideIn {
+                from { transform: translateX(100%); opacity: 0; }
+                to { transform: translateX(0); opacity: 1; }
+            }
+            
+            @keyframes slideOut {
+                from { transform: translateX(0); opacity: 1; }
+                to { transform: translateX(100%); opacity: 0; }
+            }
+        `;
+        document.head.appendChild(style);
+        
+        function setupFiltering() {
+            const searchInput = document.getElementById('jobSearch');
+            const experienceFilter = document.getElementById('filterExperience');
+            const locationFilter = document.getElementById('filterLocation');
+            const salaryFilter = document.getElementById('filterSalary');
+            const filterBtn = document.getElementById('filterBtn');
+            const resetBtn = document.getElementById('resetBtn');
+            
+            if (searchInput) {
+                searchInput.addEventListener('input', debounce(filterJobs, 300));
+            }
+            
+            if (experienceFilter) {
+                experienceFilter.addEventListener('change', filterJobs);
+            }
+            
+            if (locationFilter) {
+                locationFilter.addEventListener('change', filterJobs);
+            }
+            
+            if (salaryFilter) {
+                salaryFilter.addEventListener('change', filterJobs);
+            }
+            
+            if (filterBtn) {
+                filterBtn.addEventListener('click', filterJobs);
+            }
+            
+            if (resetBtn) {
+                resetBtn.addEventListener('click', resetFilters);
+            }
+        }
+        
+        function filterJobs() {
+            const search = document.getElementById('jobSearch')?.value.toLowerCase() || '';
+            const experience = document.getElementById('filterExperience')?.value || '';
+            const location = document.getElementById('filterLocation')?.value || '';
+            const salary = document.getElementById('filterSalary')?.value || '';
+            
+            const jobCards = document.querySelectorAll('.job-card');
+            let visibleCount = 0;
+            
+            jobCards.forEach(card => {
+                const title = card.querySelector('.job-title')?.textContent.toLowerCase() || '';
+                const company = card.querySelector('.job-company')?.textContent.toLowerCase() || '';
+                const desc = card.querySelector('.job-description')?.textContent.toLowerCase() || '';
+                const cardExperience = card.getAttribute('data-experience') || '';
+                const cardLocation = card.getAttribute('data-location') || '';
+                const cardSalary = parseInt(card.getAttribute('data-salary') || '0');
+                
+                let show = true;
+                
+                // Search filter
+                if (search && !title.includes(search) && !company.includes(search) && !desc.includes(search)) {
+                    show = false;
+                }
+                
+                // Experience filter
+                if (experience && cardExperience !== experience) {
+                    show = false;
+                }
+                
+                // Location filter
+                if (location) {
+                    if (location === 'remote' && !cardLocation.includes('remote')) {
+                        show = false;
+                    } else if (location === 'hybrid' && !cardLocation.includes('hybrid')) {
+                        show = false;
+                    } else if (location === 'onsite' && !cardLocation.includes('onsite')) {
+                        show = false;
+                    } else if (['india', 'usa', 'europe'].includes(location) && cardLocation !== location) {
+                        show = false;
+                    }
+                }
+                
+                // Salary filter
+                if (salary) {
+                    let minSalary = 0;
+                    if (salary === '5l') minSalary = 500000;
+                    else if (salary === '10l') minSalary = 1000000;
+                    else if (salary === '15l') minSalary = 1500000;
+                    else if (salary === '20l') minSalary = 2000000;
+                    
+                    if (cardSalary < minSalary) {
+                        show = false;
+                    }
+                }
+                
+                if (show) {
+                    card.style.display = 'block';
+                    visibleCount++;
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+            
+            // Show message if no jobs found
+            const jobsContainer = document.getElementById('jobsContainer');
+            let message = jobsContainer.querySelector('.no-jobs-message');
+            
+            if (visibleCount === 0) {
+                if (!message) {
+                    message = document.createElement('div');
+                    message.className = 'no-jobs-message';
+                    message.style.textAlign = 'center';
+                    message.style.padding = '50px';
+                    message.style.color = '#666';
+                    message.innerHTML = `
+                        <i class="fas fa-search" style="font-size: 3rem; margin-bottom: 20px; color: #adb5bd;"></i>
+                        <h3>No jobs found matching your criteria</h3>
+                        <p>Try adjusting your filters or search terms</p>
+                        <button onclick="resetFilters()" class="btn-primary mt-3">
+                            <i class="fas fa-redo"></i> Reset Filters
+                        </button>
+                    `;
+                    jobsContainer.appendChild(message);
+                }
+            } else if (message) {
+                message.remove();
+            }
+        }
+        
+        function resetFilters() {
+            document.getElementById('jobSearch').value = '';
+            document.getElementById('filterExperience').value = '';
+            document.getElementById('filterLocation').value = '';
+            document.getElementById('filterSalary').value = '';
+            
+            const jobCards = document.querySelectorAll('.job-card');
+            jobCards.forEach(card => {
+                card.style.display = 'block';
+            });
+            
+            const message = document.querySelector('.no-jobs-message');
+            if (message) {
+                message.remove();
+            }
+        }
+        
+        function debounce(func, wait) {
+            let timeout;
+            return function executedFunction(...args) {
+                const later = () => {
+                    clearTimeout(timeout);
+                    func(...args);
+                };
+                clearTimeout(timeout);
+                timeout = setTimeout(later, wait);
+            };
+        }
+        
+        // Make functions globally available
+        window.filterJobs = filterJobs;
+        window.resetFilters = resetFilters;
+        window.applyForJob = applyForJob;
+    </script>
+</body>
+</html>
